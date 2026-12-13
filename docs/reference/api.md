@@ -1524,6 +1524,117 @@ picture for 10 seconds, and other viewers' streams keep running. Without
 
 ---
 
+## :material-record-rec: Camera Recordings { #camera-recordings }
+
+Recordings of a printer's camera made on the server, as full video or as a
+timelapse; see [Camera Recordings](../features/recordings.md). Every endpoint
+needs `camera:view` (`camera:view_own` is not enough) and follows the caller's
+printer access: a recording of a printer you can't use answers `404`.
+
+A recording is returned as an object with its `id`, `printer_id`,
+`printer_name`, `kind` (`video` or `timelapse`), `status` (`recording`,
+`finalizing`, `completed`, `interrupted` or `failed`), `started_at`,
+`ended_at`, `duration_seconds`, `frames`, `size_bytes`, `output_fps`, the
+timelapse settings (`interval_seconds`, `frame_skip`, `stop_on_print_end`),
+`print_name`, `stop_reason`, `error`, `has_thumbnail` and `extra` (which holds
+the `title`). A running recording also has `elapsed_seconds` and `connected`
+(whether the camera is sending frames).
+
+### List Recordings
+
+```http
+GET /recordings?printer_id={id}&kind={kind}
+```
+
+Every recording, running and saved, newest first, and the disk use:
+
+```json
+{
+  "recordings": [ ... ],
+  "disk": {"used_bytes": 123456789, "free_bytes": 1700000000000, "total_bytes": 2000000000000}
+}
+```
+
+Both query parameters are optional filters. `GET /recordings/active?printer_id={id}`
+returns only the running recordings, as a list.
+
+### Timelapse Defaults
+
+```http
+GET /recordings/defaults
+```
+
+The default and allowed timelapse settings: `interval_seconds` (10),
+`output_fps` (30), `min_interval_seconds`, `max_interval_seconds` and
+`max_frame_skip`.
+
+### Start a Recording
+
+```http
+POST /printers/{id}/recordings
+```
+
+```json
+{"kind": "timelapse", "interval_seconds": 10, "output_fps": 30, "stop_on_print_end": true}
+```
+
+| Field | Type | Description |
+|-------|------|-------------|
+| `kind` | string | `video` or `timelapse` (required) |
+| `interval_seconds` | float | Timelapse: one frame every this many seconds (0.5 to 3600). Defaults to 10 |
+| `frame_skip` | int | Timelapse: keep one frame of every N instead (1 to 10000). Takes precedence over `interval_seconds` |
+| `output_fps` | int | Timelapse: playback frame rate (1 to 60). Defaults to 30 |
+| `stop_on_print_end` | bool | Stop when the print running on the printer ends |
+
+The timelapse fields are ignored for a video. Returns the new recording.
+`404` for an unknown printer, `400` for settings out of range, and `409` when a
+recording of that kind is already running on the printer.
+
+### Stop a Recording
+
+```http
+POST /recordings/{recording_id}/stop
+```
+
+Stops the recording and waits (up to 30 seconds) for the file to be finished,
+then returns the recording. `404` when no recording with that id is running.
+
+### Rename a Recording
+
+```http
+PATCH /recordings/{recording_id}
+```
+
+```json
+{"title": "Benchy"}
+```
+
+Sets the title shown on the Recordings page and used for the download's file
+name; `null` or an empty string removes it. `409` while it is still recording.
+
+### Delete a Recording
+
+```http
+DELETE /recordings/{recording_id}
+```
+
+Deletes the video, thumbnail and details. Returns `{"deleted": "<id>"}`;
+`409` while it is still recording.
+
+### Video and Thumbnail
+
+```http
+GET /recordings/{recording_id}/recording-video?download=true
+GET /recordings/{recording_id}/thumbnail
+```
+
+The MP4 and its JPEG thumbnail. They take a [media token](#media-token) in
+the query string, so they work as `<video>` and `<img>` sources. With
+`download=true` the video comes as an attachment named after the recording.
+During a recording the video endpoint serves the part recorded so far.
+
+---
+
 ## :material-monitor-dashboard: Cam Wall
 
 ### Wall Feed

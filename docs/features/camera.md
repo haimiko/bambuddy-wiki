@@ -199,6 +199,8 @@ printer's name for the same reason.
 | **Snapshot** | Single still image (lower bandwidth) |
 | :material-refresh: | Restart the stream |
 | :material-fullscreen: | Enter fullscreen mode |
+| :material-record-circle: **Record** | Record the live video on the server, see [Camera Recordings](recordings.md) |
+| :material-timer-outline: **Timelapse** | Record a timelapse on the server, see [Camera Recordings](recordings.md#timelapse-settings) |
 
 ---
 

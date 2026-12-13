@@ -131,6 +131,7 @@ nav:
     - Printers & Monitoring:
       - AMS & Humidity: features/ams.md
       - Camera Streaming: features/camera.md
+      - Camera Recordings: features/recordings.md
       - Firmware Updates: features/firmware-updates.md
       - Maintenance Tracker: features/maintenance.md
       - Printer Control: features/printer-control.md

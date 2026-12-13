@@ -26,6 +26,11 @@ MJPEG live video streaming and snapshots from your printer's built-in camera.
 </div>
 
 <div class="feature-card" markdown>
+### [:material-record-rec: Camera Recordings](recordings.md)
+Record a printer's camera on the server as full video or as a timelapse with your own frame interval. Keeps recording with the browser closed; play, download, rename and delete recordings on the Recordings page.
+</div>
+
+<div class="feature-card" markdown>
 ### [:material-update: Firmware Updates](firmware-updates.md)
 Check and upload firmware updates for LAN-only printers.
 </div>
