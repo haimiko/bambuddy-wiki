@@ -17,7 +17,7 @@ Open the printer's camera ([Opening the Camera](camera.md#opening-the-camera)). 
 
 | Button | What it records |
 |--------|-----------------|
-| :material-record-circle: **Record** | The live stream as it is, in real time |
+| :material-record-circle: **Record** | The live stream as it is, in real time. Started while the printer is printing, it stops and saves when that print finishes, fails or is cancelled; otherwise it runs until you stop it |
 | :material-timer-outline: **Timelapse** | One frame every few seconds or every few frames, played back fast. Opens the timelapse settings first |
 
 While a recording runs, its button turns into a red **Stop** button with the time recorded so far (and the frame count for a timelapse). **Stop** finishes the file and saves it. A printer can run one video and one timelapse at the same time, but not two of the same kind.
