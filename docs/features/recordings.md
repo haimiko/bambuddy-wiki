@@ -22,6 +22,8 @@ Open the printer's camera ([Opening the Camera](camera.md#opening-the-camera)). 
 
 While a recording runs, its button turns into a red **Stop** button with the time recorded so far (and the frame count for a timelapse). **Stop** finishes the file and saves it. A printer can run one video and one timelapse at the same time, but not two of the same kind.
 
+![Camera window with a timelapse running: the red dot and the timelapse button with its frame count](../assets/images/recordings/camera-window-recording.png)
+
 !!! tip "You can close the window"
     The recording does not depend on the camera window or the browser. Close the tab, shut the laptop, or open the camera on another device: the buttons there show the running recording and can stop it.
 
@@ -65,6 +67,8 @@ Choose **by time** for a steady pace whatever the camera does. **By frames** fol
 ## :material-filmstrip-box-multiple: Recordings Page
 
 **Recordings** in the sidebar lists everything recorded, newest first.
+
+![Recordings page with a timelapse in progress](../assets/images/recordings/recordings-page.png)
 
 - **Recording now** at the top lists the recordings in progress with their printer, kind, settings and time so far, and a **Stop** button for each. A warning sign means the camera is not sending frames at the moment; the recording waits and carries on when it comes back.
 - Below that, each saved recording is a card with its thumbnail, printer, kind, date, length, size and, for a timelapse, its settings and the print it recorded.
