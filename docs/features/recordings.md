@@ -78,10 +78,19 @@ Each card can:
 
 | Action | Description |
 |--------|-------------|
-| :material-play: **Play** | Plays the video in the browser |
+| :material-play: **Play** | Plays the video in the browser, at the speed chosen in the player (see below) |
 | :material-download: **Download** | Saves the MP4, named after the recording's title (or the print's or printer's name), its kind and start time |
 | :material-pencil: **Rename** | Gives the recording a title of your own; empty goes back to the name of the print it recorded, or of the printer |
 | :material-delete: **Delete** | Deletes the video, its thumbnail and its details. A recording has to be stopped first |
+
+### Playback Speed
+
+The player's :material-speedometer: speed menu plays a recording faster than it was recorded, and remembers your choice for the next one:
+
+- **1× to 16×**: the browser plays the video faster.
+- **Skip frames, 32× to 256×**: the player jumps ahead while the video plays and shows only the frames it lands on. At 256× an hour of video takes about 14 seconds.
+
+Recordings keep a keyframe every second, so the jumps stay quick. Recordings made before this change have keyframes further apart and skip more coarsely.
 
 ### Status
 
